@@ -688,7 +688,9 @@ form textarea{min-height:130px;resize:vertical}
     document.querySelectorAll('.nav-links a').forEach(function(a){
       a.classList.toggle('actief', a.getAttribute('href') === '/' + pagina);
     });
-    document.title = (titels[pagina] || baseTitel) + ' — ' + baseTitel;
+    document.title = pagina === 'home'
+      ? baseTitel + ' — ' + titels.home
+      : (titels[pagina] || baseTitel) + ' — ' + baseTitel;
     window.scrollTo({top:0,behavior:'instant'});
     activeerReveal();
   }
