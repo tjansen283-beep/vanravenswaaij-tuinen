@@ -1,0 +1,26 @@
+# Globale beveiligingsheaders voor alle pagina's
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+# Cache: HTML nooit lang cachen (want je deployt regelmatig)
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Cache: statische assets (css, js, images) agressief cachen
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts mogen ook lang gecached worden
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
