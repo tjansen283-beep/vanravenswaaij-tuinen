@@ -228,12 +228,12 @@ form textarea{min-height:130px;resize:vertical}
 <header class="site-header">
   <div class="container">
     <nav class="nav" aria-label="Hoofdnavigatie">
-      <a href="/home" class="logo"><img src="/logo.png" alt="Van Ravenswaaij Tuinen" style="height: 40px; width: auto;" /><span>Van Ravenswaaij Tuinen</span></a>
+      <a href="/" class="logo"><img src="/logo.png" alt="Van Ravenswaaij Tuinen" style="height: 40px; width: auto;" /><span>Van Ravenswaaij Tuinen</span></a>
       <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="/home">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li><a href="/diensten">Diensten</a></li>
         <li><a href="/projecten">Projecten</a></li>
         <li><a href="/over-ons">Over ons</a></li>
@@ -616,7 +616,7 @@ form textarea{min-height:130px;resize:vertical}
     <div class="footer-grid">
       <div><div class="footer-logo">Van Ravenswaaij</div><p>Van Ravenswaaij Tuinen — tuinontwerp, aanleg, renovatie en onderhoud in Echteld en omgeving. Sinds begin 2011.</p></div>
       <div><h4>Navigatie</h4><ul>
-        <li><a href="/home">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li><a href="/diensten">Diensten</a></li>
         <li><a href="/projecten">Projecten</a></li>
         <li><a href="/over-ons">Over ons</a></li>
@@ -688,7 +688,8 @@ form textarea{min-height:130px;resize:vertical}
       s.hidden = s.getAttribute('data-page') !== pagina;
     });
     document.querySelectorAll('.nav-links a').forEach(function(a){
-      a.classList.toggle('actief', a.getAttribute('href') === '/' + pagina);
+      var linkPad = (a.getAttribute('href') || '').replace(/^\/+|\/+$/g, '').toLowerCase() || 'home';
+      a.classList.toggle('actief', linkPad === pagina);
     });
     var subTitel = titels[pagina];
     document.title = !subTitel || pagina === 'home'
@@ -708,8 +709,9 @@ form textarea{min-height:130px;resize:vertical}
     var doel = href.replace(/^\/+|\/+$/g, '').toLowerCase() || 'home';
     if (paginas.indexOf(doel) === -1) return;
     e.preventDefault();
-    if (window.location.pathname !== '/' + doel){
-      window.history.pushState({pagina: doel}, '', '/' + doel);
+    var nieuweUrl = doel === 'home' ? '/' : '/' + doel;
+    if (window.location.pathname !== nieuweUrl){
+      window.history.pushState({pagina: doel}, '', nieuweUrl);
     }
     toonPagina();
   });
