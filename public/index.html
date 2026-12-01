@@ -73,7 +73,8 @@ p{margin-bottom:1rem}
 .container{width:min(100% - 2rem,var(--max-breedte));margin-inline:auto}
 .sectie{padding:clamp(3rem,8vw,6rem) 0}
 .site-header{position:sticky;top:0;z-index:100;background:rgba(18,29,59,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(114,149,235,.22);transition:border-color var(--transitie),box-shadow var(--transitie),background var(--transitie)}
-.site-header.scrolled{background:rgba(13,22,46,.98);border-bottom-color:rgba(114,149,235,.32);box-shadow:0 4px 20px rgba(7,12,28,.34)}.nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+.site-header.scrolled{background:rgba(13,22,46,.98);border-bottom-color:rgba(114,149,235,.32);box-shadow:0 4px 20px rgba(7,12,28,.34)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
 .logo{font-family:var(--font-body);font-size:1.35rem;font-weight:700;color:var(--wit);letter-spacing:.01em;display:flex;align-items:center;gap:.7rem}.logo:hover{color:var(--groen-300)}
 .logo img{border-radius:var(--radius);height:40px;width:auto}
 .logo::before{display:none}
@@ -219,6 +220,13 @@ form textarea{min-height:130px;resize:vertical}
 .form-melding.succes{background:var(--groen-100);color:var(--groen-900);border-left:4px solid var(--groen-500);display:block}
 .form-melding.fout{background:#fdecea;color:#611a15;border-left:4px solid #d32f2f;display:block}
 .hp-veld{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+.voorwaarden-wrap{max-width:860px;margin-inline:auto;background:var(--wit);border-radius:var(--radius-lg);padding:clamp(1.75rem,4vw,3rem);box-shadow:var(--shadow);border:1px solid var(--groen-100)}
+.voorwaarden-intro{padding-bottom:1.5rem;margin-bottom:1.75rem;border-bottom:1px solid var(--groen-100);color:var(--tekst-licht)}
+.voorwaarden-blok{margin-bottom:1.75rem}
+.voorwaarden-blok:last-child{margin-bottom:0}
+.voorwaarden-blok h2{font-size:clamp(1.25rem,2.2vw,1.55rem);margin-bottom:.6rem}
+.voorwaarden-blok p{color:var(--tekst)}
+.voorwaarden-blok p:last-child{margin-bottom:0}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.zichtbaar{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -607,7 +615,84 @@ form textarea{min-height:130px;resize:vertical}
               <span class="veld-hint">Maximaal 5 foto's (JPG, PNG of WebP, max. 3 MB per foto, 15 MB totaal).</span>
             </div>
             <button type="submit" class="btn btn-donker" id="submit-btn">Verstuur aanvraag</button>
+            <p class="veld-hint" style="margin-top:.85rem;">Op al onze offertes en overeenkomsten zijn onze <a href="/algemene-voorwaarden">algemene voorwaarden</a> van toepassing.</p>
           </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+<section data-page="algemene-voorwaarden" hidden>
+  <div class="pagina-header">
+    <div class="container">
+      <h1>Algemene voorwaarden</h1>
+      <p>Van Ravenswaaij Tuinen — gevestigd en kantoorhoudende aan de Stationsweg 27 te Echteld (4054 HA).</p>
+    </div>
+  </div>
+  <section class="sectie">
+    <div class="container">
+      <div class="voorwaarden-wrap reveal">
+        <div class="voorwaarden-intro">
+          <p>In deze algemene voorwaarden wordt verstaan onder <strong>gebruiker</strong>: de gebruiker van de algemene voorwaarden (Van Ravenswaaij Tuinen) en <strong>opdrachtgever</strong>: de wederpartij van gebruiker.</p>
+          <p style="margin-bottom:0;">Deze voorwaarden gelden voor iedere aanbieding en iedere overeenkomst tussen gebruiker en een opdrachtgever waarop gebruiker deze voorwaarden van toepassing heeft verklaard, voor zover van deze voorwaarden niet door partijen uitdrukkelijk en schriftelijk is afgeweken.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>1. Offertes en prijzen</h2>
+          <p>Door de gebruiker gemaakte offertes zijn vrijblijvend; zij zijn geldig gedurende 30 dagen, tenzij anders aangegeven. Gebruiker is slechts aan de offerte gebonden indien de aanvaarding hiervan door de wederpartij schriftelijk binnen 30 dagen wordt bevestigd.</p>
+          <p>De prijzen in de genoemde offertes zijn inclusief BTW, tenzij anders aangegeven.</p>
+          <p>Alle offertes zijn geldig tot 2 maanden na uitgifte, tot welke datum de prijs gestand wordt gedaan.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>2. Afvoer van vuil en uitkomende grond</h2>
+          <p>Inzake de afvoer van uitkomend vuil geldt dat ander vuil dan in dit voorstel omschreven bouwafval, sloopafval en groenvuil niet is begrepen in onderhavige aanbieding. Afvoer hiervan kan separaat in rekening gebracht worden, waarbij wel geldt dat een en ander in voorkomende gevallen slechts na voorafgaand overleg en met goedkeuring van de opdrachtgever plaats zal vinden.</p>
+          <p>Inzake de eventuele afvoer van uitkomende grond vrijwaart de gebruiker voor eventuele verontreiniging, middels een recente schonegrondverklaring conform het bouwstoffenbesluit. In dit geval zit afvoer van grond ingecalculeerd in dit voorstel. Bij het ontbreken hiervan echter, blijft de opdrachtgever aansprakelijk voor gevolgen en kosten welke voortvloeien uit bemonsteren en afvoeren van grond inclusief stortkosten. De globale kosten per m³ bedragen in dat geval € 11,50 voor categorie 0, € 25,00 voor categorie 1 en een per geval te bepalen bedrag bij categorie 2 of zwaardere verontreiniging. Deze kosten kunnen overigens variëren door de hoeveelheid af te voeren kuubs en/of de afstand naar de verwerker.</p>
+          <p>Bij opdrachtverstrekking door de opdrachtgever wordt de vrijgekomen grond en overige bouwstoffen op het werk eigendom van gebruiker. Deze grond en overige bouwstoffen kunnen als afval worden beschouwd.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>3. Erfgrenzen, kabels en leidingen</h2>
+          <p>De werkzaamheden worden uitgevoerd binnen de erfgrenzen van het terrein, zoals vastgesteld aan de hand van de kadastrale of bouwtekening, dan wel conform aangegeven grenzen door de opdrachtgever. Gebruiker is nimmer aansprakelijk voor de juistheid van de aangegeven grenzen.</p>
+          <p>Indien tijdens de uitvoering van de werkzaamheden schade optreedt als gevolg van aanwezige kabels en leidingen, dan is gebruiker hiervoor verzekerd. Echter, het eventueel door de verzekering op te leggen eigen risico van deze verzekering wordt doorbelast aan de opdrachtgever.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>4. Uitvoering en wijziging van de overeenkomst</h2>
+          <p>Gebruiker zal de overeenkomst naar beste inzicht en vermogen en overeenkomstig de eisen van goed vakmanschap uitvoeren en op grond van de op dat moment bekende stand der wetenschap.</p>
+          <p>Indien en voor zover een goede uitvoering van de overeenkomst dit vereist, heeft gebruiker het recht bepaalde werkzaamheden te laten verrichten door derden.</p>
+          <p>Gegevens die noodzakelijk zijn of waarvan de opdrachtgever redelijkerwijs behoort te begrijpen dat deze noodzakelijk zijn voor het uitvoeren van de overeenkomst, dienen tijdig aan gebruiker te worden verstrekt. Indien voor de uitvoering van de overeenkomst benodigde gegevens niet tijdig aan gebruiker zijn verstrekt, heeft gebruiker het recht de uitvoering van de overeenkomst op te schorten en/of de uit de vertraging voortvloeiende extra kosten volgens de gebruikelijke tarieven aan de opdrachtgever in rekening te brengen.</p>
+          <p>Gebruiker is niet aansprakelijk voor schade, van welke aard ook, doordat gebruiker is uitgegaan van de door de opdrachtgever verstrekte onjuiste en/of onvolledige gegevens, tenzij deze onjuistheid of onvolledigheid voor haar kenbaar behoorde te zijn.</p>
+          <p>Indien tijdens de uitvoering van de overeenkomst blijkt dat voor een behoorlijke uitvoering het noodzakelijk is om de te verrichten werkzaamheden te wijzigen en/of aan te vullen, zullen partijen tijdig en in onderling overleg de overeenkomst dienovereenkomstig aanpassen.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>5. Ontwerpen, tekeningen en stukken</h2>
+          <p>Alle door gebruiker verstrekte stukken, zoals rapporten, adviezen, ontwerpen, schetsen, tekeningen en dergelijke, zijn uitsluitend bestemd om te worden gebruikt door de opdrachtgever en mogen niet door hem zonder voorafgaande toestemming van gebruiker worden verveelvoudigd, openbaar gemaakt of ter kennisneming van derden gebracht.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>6. Opschorting, ontbinding en opeisbaarheid</h2>
+          <p>De vorderingen van gebruiker op de opdrachtgever zijn onmiddellijk opeisbaar indien na het sluiten van de overeenkomst aan gebruiker ter kennis gekomen omstandigheden gebruiker goede grond geven te vrezen dat de opdrachtgever niet aan zijn verplichtingen zal voldoen, of indien de gebruiker de opdrachtgever bij het sluiten van de overeenkomst gevraagd heeft zekerheid te stellen voor de nakoming en de zekerheid uitblijft dan wel onvoldoende is.</p>
+          <p>In de genoemde gevallen is gebruiker bevoegd de verdere uitvoering van de overeenkomst op te schorten, dan wel tot ontbinding van de overeenkomst over te gaan, een en ander onverminderd het recht van gebruiker om schadevergoeding te vorderen.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>7. Klachten</h2>
+          <p>Klachten over de verrichte werkzaamheden dienen door de opdrachtgever binnen 8 dagen na ontdekking ervan, doch uiterlijk binnen 14 dagen na voltooiing van de betreffende werkzaamheden, schriftelijk te worden gemeld aan gebruiker.</p>
+          <p>Indien een klacht gegrond is, zal gebruiker de werkzaamheden alsnog verrichten zoals overeengekomen, tenzij dit inmiddels voor de opdrachtgever aantoonbaar zinloos is geworden. Dit laatste dient door de opdrachtgever schriftelijk kenbaar te worden gemaakt.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>8. Facturatie en betaling</h2>
+          <p>De werkzaamheden als omschreven worden in een door gebruiker vastgesteld aantal termijnen naar rato werk in rekening gebracht. Er geldt een betalingstermijn van 14 dagen na factuurdatum.</p>
+          <p>Betaling dient te geschieden binnen 14 dagen na factuurdatum, op een door gebruiker aan te geven wijze in de valuta waarin is gefactureerd.</p>
+        </div>
+
+        <div class="voorwaarden-blok">
+          <h2>9. Aansprakelijkheid</h2>
+          <p>Indien de verzekeraar in enig geval niet tot uitkering overgaat of schade niet door de verzekering wordt gedekt, is de aansprakelijkheid van gebruiker beperkt tot tweemaal de factuurwaarde van de opdracht, althans dat gedeelte van de opdracht waarop de aansprakelijkheid betrekking heeft.</p>
+          <p>Gebruiker is nimmer aansprakelijk voor vervolgschade.</p>
         </div>
       </div>
     </div>
@@ -624,6 +709,7 @@ form textarea{min-height:130px;resize:vertical}
         <li><a href="/projecten">Projecten</a></li>
         <li><a href="/over-ons">Over ons</a></li>
         <li><a href="/contact">Contact</a></li>
+        <li><a href="/algemene-voorwaarden">Algemene voorwaarden</a></li>
       </ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="tel:+31646057599">Tel: +31 6 46057599</a></li>
@@ -640,7 +726,7 @@ form textarea{min-height:130px;resize:vertical}
     </div>
     <div class="footer-bottom">
       <span>&copy; <span class="jaar"></span> Van Ravenswaaij Tuinen. Alle rechten voorbehouden.</span>
-      <span>Ontwerp &amp; realisatie met zorg.</span>
+      <span><a href="/algemene-voorwaarden" style="color:rgba(255,255,255,.65);">Algemene voorwaarden</a></span>
     </div>
   </div>
 </footer>
@@ -669,13 +755,14 @@ form textarea{min-height:130px;resize:vertical}
 
 <script>
 (function(){
-  var paginas = ['home','diensten','projecten','over-ons','contact'];
+  var paginas = ['home','diensten','projecten','over-ons','contact','algemene-voorwaarden'];
   var titels = {
     'home':'Hovenier in Echteld & de Betuwe',
     'diensten':'Diensten',
     'projecten':'Projecten',
     'over-ons':'Over ons',
-    'contact':'Contact'
+    'contact':'Contact',
+    'algemene-voorwaarden':'Algemene voorwaarden'
   };
   var baseTitel = 'Van Ravenswaaij Tuinen';
 
