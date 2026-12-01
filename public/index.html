@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142111">
 <title>Van Ravenswaaij Tuinen — Hovenier in Echteld &amp; de Betuwe</title>
 <meta name="description" content="Van Ravenswaaij Tuinen ontwerpt, legt aan en onderhoudt tuinen in Echteld, de Betuwe en omgeving. Sinds begin 2011.">
 <link rel="canonical" href="https://www.vanravenswaaijtuinen.nl/">
@@ -26,6 +27,8 @@
   "name": "Van Ravenswaaij Tuinen",
   "description": "Tuinontwerp, tuinaanleg, tuinrenovatie en tuinonderhoud in Echteld, de Betuwe en omgeving. Sinds begin 2011.",
   "url": "https://www.vanravenswaaijtuinen.nl/",
+  "logo": "https://www.vanravenswaaijtuinen.nl/logo.png",
+  "image": "https://www.vanravenswaaijtuinen.nl/og-image.jpg",
   "telephone": "+31646057599",
   "email": "info@vanravenswaaijtuinen.nl",
   "foundingDate": "2011",
@@ -73,8 +76,8 @@ p{margin-bottom:1rem}
 .site-header.scrolled{background:rgba(16,27,14,.98);border-bottom-color:rgba(168,198,159,.24);box-shadow:0 4px 20px rgba(0,0,0,.28)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
 .logo{font-family:var(--font-body);font-size:1.35rem;font-weight:700;color:var(--wit);letter-spacing:.01em;display:flex;align-items:center;gap:.7rem}.logo:hover{color:var(--groen-300)}
-.logo img{border-radius:var(--radius)}
-.logo::before{display: none}
+.logo img{border-radius:var(--radius);height:40px;width:auto}
+.logo::before{display:none}
 .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
 .nav-links a{font-size:.95rem;font-weight:500;color:rgba(255,255,255,.88);position:relative;padding:.4rem 0}
 .nav-links a:hover,.nav-links a.actief{color:var(--wit)}
@@ -180,7 +183,7 @@ p{margin-bottom:1rem}
 .footer-grid a{color:rgba(255,255,255,.75)}
 .footer-grid a:hover{color:var(--groen-300)}
 .footer-logo{font-family:var(--font-display);font-size:1.3rem;color:var(--wit);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
-.footer-logo::before{display: none}
+.footer-logo::before{display:none}
 .footer-werkgebied{border-top:1px solid rgba(255,255,255,.1);padding:1.1rem 0;font-size:.86rem;color:rgba(255,255,255,.68)}
 .footer-werkgebied strong{color:var(--groen-300);font-weight:600}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:rgba(255,255,255,.5)}
@@ -189,7 +192,7 @@ p{margin-bottom:1rem}
 .pagina-header{background:linear-gradient(135deg,var(--groen-900),var(--groen-700));color:var(--wit);padding:clamp(3rem,7vw,5rem) 0;text-align:center}
 .pagina-header h1{color:var(--wit)}
 .pagina-header p{color:rgba(255,255,255,.85);max-width:60ch;margin:1rem auto 0;font-size:1.1rem}
-.dienst-detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2rem,5vw,4rem) 0;border-bottom:1px solid var(--groen-100)}
+.dienst-detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(2rem,5vw,4rem) 0;border-bottom:1px solid var(--groen-100);scroll-margin-top:90px}
 .dienst-detail:nth-child(even) .dienst-detail-beeld{order:-1}
 .dienst-detail-beeld{aspect-ratio:4/3;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);background:var(--groen-500)}
 .dienst-detail-beeld img{width:100%;height:100%;object-fit:cover}
@@ -208,6 +211,7 @@ form label{display:block;font-weight:500;font-size:.9rem;margin-bottom:.4rem;col
 form input,form textarea,form select{width:100%;padding:.8rem 1rem;font-family:var(--font-body);font-size:1rem;border:1px solid #d8d8d8;border-radius:var(--radius);background:var(--wit);transition:border-color var(--transitie),box-shadow var(--transitie)}
 form input[type="file"]{padding:.65rem .85rem;font-size:.92rem;cursor:pointer}
 form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--groen-500);box-shadow:0 0 0 3px rgba(74,124,89,.15)}
+form input.veld-fout,form textarea.veld-fout,form select.veld-fout{border-color:#d32f2f;background:#fff8f8}
 form textarea{min-height:130px;resize:vertical}
 .veld-hint{display:block;font-size:.82rem;color:var(--tekst-licht);margin-top:.35rem}
 .form-rij{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -228,7 +232,7 @@ form textarea{min-height:130px;resize:vertical}
 <header class="site-header">
   <div class="container">
     <nav class="nav" aria-label="Hoofdnavigatie">
-      <a href="/" class="logo"><img src="/logo.png" alt="Van Ravenswaaij Tuinen" style="height: 40px; width: auto;" /><span>Van Ravenswaaij Tuinen</span></a>
+      <a href="/" class="logo"><img src="/logo.png" alt="Van Ravenswaaij Tuinen" width="40" height="40"><span>Van Ravenswaaij Tuinen</span></a>
       <button class="nav-toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
@@ -283,25 +287,25 @@ form textarea{min-height:130px;resize:vertical}
           <div class="dienst-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-6 7 6v12M9 21v-6h6v6"/></svg></div>
           <h3>Tuinontwerp</h3>
           <p>Een tuin die past bij uw wensen en eisen, met mogelijkheid voor 2D- en 3D-tekeningen en een beplantingsplan.</p>
-          <a href="/diensten" class="link-pijl">Meer over ontwerp →</a>
+          <a href="/diensten#ontwerp" class="link-pijl">Meer over ontwerp →</a>
         </article>
         <article class="dienst-card reveal">
           <div class="dienst-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></div>
           <h3>Tuinaanleg</h3>
           <p>Van straatwerk, opritten en vlonders tot vijvers, schuttingen, hagen en beplanting — vakkundig aangelegd.</p>
-          <a href="/diensten" class="link-pijl">Meer over aanleg →</a>
+          <a href="/diensten#aanleg" class="link-pijl">Meer over aanleg →</a>
         </article>
         <article class="dienst-card reveal">
           <div class="dienst-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c4-4 8-7 8-12a8 8 0 0 0-16 0c0 5 4 8 8 12z"/></svg></div>
           <h3>Tuinonderhoud</h3>
           <p>Van voorjaars- of wintersnoei tot jaarrond onderhoud, inclusief afvoer van groenafval met eigen aanhanger.</p>
-          <a href="/diensten" class="link-pijl">Meer over onderhoud →</a>
+          <a href="/diensten#onderhoud" class="link-pijl">Meer over onderhoud →</a>
         </article>
         <article class="dienst-card reveal">
           <div class="dienst-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 18 0M3 12v6a2 2 0 0 0 2 2h2v-6H3zM21 12v6a2 2 0 0 1-2 2h-2v-6h4z"/></svg></div>
           <h3>Tuinrenovatie</h3>
           <p>Herstraatwerk, vernieuwde beplanting, cortenstalen randen en complete tuinrenovaties met oog voor detail.</p>
-          <a href="/diensten" class="link-pijl">Meer over renovatie →</a>
+          <a href="/diensten#renovatie" class="link-pijl">Meer over renovatie →</a>
         </article>
       </div>
     </div>
@@ -315,15 +319,15 @@ form textarea{min-height:130px;resize:vertical}
       </div>
       <div class="grid-projecten">
         <button type="button" class="project-card reveal" data-locatie="Oosterbeek" data-titel="Tuinrenovatie &amp; oprit" data-omschrijving="Tuinrenovatie met gebakken klinkers, Schellevis-tegels en strakke cortenstalen randen." data-images='["img/project-oosterbeek.jpg"]'>
-          <img src="img/project-oosterbeek.jpg" alt="Tuinrenovatie en oprit in Oosterbeek" loading="lazy">
+          <img src="img/project-oosterbeek.jpg" width="800" height="600" alt="Tuinrenovatie en oprit in Oosterbeek" loading="lazy">
           <div class="project-overlay"><span>Oosterbeek</span><h3>Tuinrenovatie &amp; oprit</h3><span class="project-hint">Foto bekijken ↗</span></div>
         </button>
         <button type="button" class="project-card reveal" data-locatie="Son" data-titel="Voor- &amp; achtertuin" data-omschrijving="Complete inrichting van voor- en achtertuin met overkapping en keramische tegels." data-images='["img/project-son.jpg"]'>
-          <img src="img/project-son.jpg" alt="Voor- en achtertuin met overkapping in Son" loading="lazy">
+          <img src="img/project-son.jpg" width="800" height="600" alt="Voor- en achtertuin met overkapping in Son" loading="lazy">
           <div class="project-overlay"><span>Son</span><h3>Voor- &amp; achtertuin</h3><span class="project-hint">Foto bekijken ↗</span></div>
         </button>
         <button type="button" class="project-card reveal" data-locatie="Beneden-Leeuwen" data-titel="Complete overkapping" data-omschrijving="Geïsoleerde overkapping met glazen schuifwand en lichtkoepel en verzorgde afwerking." data-images='["img/project-overkapping.jpg"]'>
-          <img src="img/project-overkapping.jpg" alt="Geïsoleerde overkapping met glazen schuifwand in Beneden-Leeuwen" loading="lazy">
+          <img src="img/project-overkapping.jpg" width="800" height="600" alt="Geïsoleerde overkapping met glazen schuifwand in Beneden-Leeuwen" loading="lazy">
           <div class="project-overlay"><span>Beneden-Leeuwen</span><h3>Complete overkapping</h3><span class="project-hint">Foto bekijken ↗</span></div>
         </button>
       </div>
@@ -335,15 +339,15 @@ form textarea{min-height:130px;resize:vertical}
   <section class="sectie" style="background: var(--groen-100);">
     <div class="container">
       <div class="split">
-        <div class="split-beeld reveal"><img src="img/team.jpg" alt="Van Ravenswaaij Tuinen materieel en team in Echteld" loading="lazy"></div>
+        <div class="split-beeld reveal"><img src="img/team.jpg" width="800" height="600" alt="Van Ravenswaaij Tuinen materieel en team in Echteld" loading="lazy"></div>
         <div class="split-tekst reveal">
           <span class="eyebrow">Over ons</span>
           <h2>Persoonlijk, betrokken, vakkundig</h2>
           <p>Van Ravenswaaij Tuinen is sinds begin 2011 actief in tuinontwerp, onderhoud, aanleg en renovatie. We zijn gevestigd aan de Stationsweg 27 in Echteld en werken voor particulieren en bedrijven in de Betuwe en omgeving.</p>
           <p>We hechten veel waarde aan direct en prettig klantcontact, duidelijke afspraken en vakwerk waar u jarenlang plezier van heeft.</p>
           <div class="keurmerken">
-            <img src="img/vhg.jpg" alt="Lid van Koninklijke VHG" loading="lazy">
-            <img src="img/tuinkeur.jpg" alt="Tuinkeur gecertificeerd" loading="lazy">
+            <img src="img/vhg.jpg" width="140" height="64" alt="Lid van Koninklijke VHG" loading="lazy">
+            <img src="img/tuinkeur.jpg" width="140" height="64" alt="Tuinkeur gecertificeerd" loading="lazy">
           </div>
           <a href="/over-ons" class="btn btn-donker mt-2">Maak kennis met ons</a>
         </div>
@@ -387,7 +391,7 @@ form textarea{min-height:130px;resize:vertical}
             <li>Materiaal- en indelingsadvies</li>
           </ul>
         </div>
-        <div class="dienst-detail-beeld"><img src="img/dienst-ontwerp.jpg" alt="Tuinontwerp en beplanting" loading="lazy"></div>
+        <div class="dienst-detail-beeld"><img src="img/dienst-ontwerp.jpg" width="800" height="600" alt="Tuinontwerp en beplanting" loading="lazy"></div>
       </div>
       <div id="aanleg" class="dienst-detail">
         <div class="dienst-detail-tekst">
@@ -401,7 +405,7 @@ form textarea{min-height:130px;resize:vertical}
             <li>Renovatiewerk zoals herstraatwerk en herbeplanting</li>
           </ul>
         </div>
-        <div class="dienst-detail-beeld"><img src="img/dienst-aanleg.jpg" alt="Tuinaanleg en grondwerk" loading="lazy"></div>
+        <div class="dienst-detail-beeld"><img src="img/dienst-aanleg.jpg" width="800" height="600" alt="Tuinaanleg en grondwerk" loading="lazy"></div>
       </div>
       <div id="onderhoud" class="dienst-detail">
         <div class="dienst-detail-tekst">
@@ -415,7 +419,7 @@ form textarea{min-height:130px;resize:vertical}
             <li>Afvoer van groenafval met eigen ruime aanhanger</li>
           </ul>
         </div>
-        <div class="dienst-detail-beeld"><img src="img/dienst-onderhoud.jpg" alt="Tuinonderhoud en snoeiwerk" loading="lazy"></div>
+        <div class="dienst-detail-beeld"><img src="img/dienst-onderhoud.jpg" width="800" height="600" alt="Tuinonderhoud en snoeiwerk" loading="lazy"></div>
       </div>
       <div id="renovatie" class="dienst-detail" style="border-bottom:none;">
         <div class="dienst-detail-tekst">
@@ -429,7 +433,7 @@ form textarea{min-height:130px;resize:vertical}
             <li>Geschikt voor zowel particuliere als zakelijke tuinen</li>
           </ul>
         </div>
-        <div class="dienst-detail-beeld"><img src="img/dienst-renovatie.jpg" alt="Tuinrenovatie met douglashout en graszoden" loading="lazy"></div>
+        <div class="dienst-detail-beeld"><img src="img/dienst-renovatie.jpg" width="800" height="600" alt="Tuinrenovatie met douglashout en graszoden" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -454,27 +458,27 @@ form textarea{min-height:130px;resize:vertical}
     <div class="container">
       <div class="grid-projecten">
         <button type="button" class="project-card reveal" data-locatie="Oosterbeek" data-titel="Tuinrenovatie &amp; oprit" data-omschrijving="Tuinrenovatie in Oosterbeek met gebakken klinkers, Schellevis-tegels en cortenstalen randen." data-images='["img/project-oosterbeek.jpg"]'>
-          <img src="img/project-oosterbeek.jpg" alt="Tuinrenovatie in Oosterbeek met gebakken klinkers, Schellevis-tegels en cortenstaal" loading="lazy">
+          <img src="img/project-oosterbeek.jpg" width="800" height="600" alt="Tuinrenovatie in Oosterbeek met gebakken klinkers, Schellevis-tegels en cortenstaal" loading="lazy">
           <div class="project-overlay"><span>Oosterbeek</span><h3>Tuinrenovatie &amp; oprit</h3><span class="project-hint">Foto bekijken ↗</span></div>
         </button>
         <button type="button" class="project-card reveal" data-locatie="Son" data-titel="Voor- &amp; achtertuin" data-omschrijving="Aanleg van voor- en achtertuin in Son met overkapping en keramische tegels." data-images='["img/project-son.jpg"]'>
-          <img src="img/project-son.jpg" alt="Aanleg voor- en achtertuin in Son met overkapping en keramische tegels" loading="lazy">
+          <img src="img/project-son.jpg" width="800" height="600" alt="Aanleg voor- en achtertuin in Son met overkapping en keramische tegels" loading="lazy">
           <div class="project-overlay"><span>Son</span><h3>Voor- &amp; achtertuin</h3><span class="project-hint">Foto bekijken ↗</span></div>
         </button>
         <button type="button" class="project-card reveal" data-locatie="Beneden-Leeuwen" data-titel="Complete overkapping" data-omschrijving="Geïsoleerde overkapping met glazen schuifwand en lichtkoepel in Beneden-Leeuwen." data-images='["img/project-overkapping.jpg"]'>
-          <img src="img/project-overkapping.jpg" alt="Complete overkapping met glazen schuifwand en lichtkoepel in Beneden-Leeuwen" loading="lazy">
+          <img src="img/project-overkapping.jpg" width="800" height="600" alt="Complete overkapping met glazen schuifwand en lichtkoepel in Beneden-Leeuwen" loading="lazy">
           <div class="project-overlay"><span>Beneden-Leeuwen</span><h3>Complete overkapping</h3><span class="project-hint">Foto bekijken ↗</span></div>
         </button>
         <button type="button" class="project-card reveal" data-locatie="Malden" data-titel="Renovatie met douglashout" data-omschrijving="Tuinrenovatie in Malden met schuur van douglashout en verse graszoden." data-images='["img/project-malden.jpg","img/dienst-renovatie.jpg"]'>
-          <img src="img/project-malden.jpg" alt="Tuinrenovatie in Malden met schuur van douglashout en graszoden" loading="lazy">
+          <img src="img/project-malden.jpg" width="800" height="600" alt="Tuinrenovatie in Malden met schuur van douglashout en graszoden" loading="lazy">
           <div class="project-overlay"><span>Malden</span><h3>Renovatie met douglashout</h3><span class="project-hint">2 foto's bekijken ↗</span></div>
         </button>
         <button type="button" class="project-card reveal" data-locatie="Bunnik" data-titel="Bomen &amp; bosplantsoen" data-omschrijving="Aanplant van bomen en bosplantsoen in Bunnik met degelijke verankering." data-images='["img/project-bunnik.jpg"]'>
-          <img src="img/project-bunnik.jpg" alt="Aanplant van bomen en bosplantsoen in Bunnik" loading="lazy">
+          <img src="img/project-bunnik.jpg" width="800" height="600" alt="Aanplant van bomen en bosplantsoen in Bunnik" loading="lazy">
           <div class="project-overlay"><span>Bunnik</span><h3>Bomen &amp; bosplantsoen</h3><span class="project-hint">Foto bekijken ↗</span></div>
         </button>
         <button type="button" class="project-card reveal" data-locatie="Noordwijk" data-titel="Brugrenovatie" data-omschrijving="Brugrenovatie met duurzame houten delen en stalen leuning in Noordwijk." data-images='["img/project-noordwijk.jpg","img/dienst-aanleg.jpg"]'>
-          <img src="img/project-noordwijk.jpg" alt="Brugrenovatie met stalen leuning in Noordwijk" loading="lazy">
+          <img src="img/project-noordwijk.jpg" width="800" height="600" alt="Brugrenovatie met stalen leuning in Noordwijk" loading="lazy">
           <div class="project-overlay"><span>Noordwijk</span><h3>Brugrenovatie</h3><span class="project-hint">2 foto's bekijken ↗</span></div>
         </button>
       </div>
@@ -500,15 +504,15 @@ form textarea{min-height:130px;resize:vertical}
   <section class="sectie">
     <div class="container">
       <div class="split">
-        <div class="split-beeld reveal"><img src="img/team.jpg" alt="Van Ravenswaaij Tuinen Echteld" loading="lazy"></div>
+        <div class="split-beeld reveal"><img src="img/team.jpg" width="800" height="600" alt="Van Ravenswaaij Tuinen Echteld" loading="lazy"></div>
         <div class="split-tekst reveal">
           <span class="eyebrow">Sinds begin 2011</span>
           <h2>Van passie naar vakmanschap</h2>
           <p>Van Ravenswaaij Tuinen is opgericht in begin 2011. Wij zijn een betrokken bedrijf met korte lijnen dat veel waarde hecht aan een goede band met de klant en een verzorgde uitvoering van elke klus.</p>
           <p>Ons bedrijf is gevestigd aan de Stationsweg 27 in Echteld. Vanuit de Betuwe werken we aan tuinen voor zowel particulieren als zakelijke opdrachtgevers in onder meer Echteld, Tiel, Opheusden, Kesteren, Beneden-Leeuwen, Oosterbeek, Bunnik, Malden, Son en Noordwijk.</p>
           <div class="keurmerken">
-            <img src="img/vhg.jpg" alt="Lid van Koninklijke VHG" loading="lazy">
-            <img src="img/tuinkeur.jpg" alt="Tuinkeur gecertificeerd" loading="lazy">
+            <img src="img/vhg.jpg" width="140" height="64" alt="Lid van Koninklijke VHG" loading="lazy">
+            <img src="img/tuinkeur.jpg" width="140" height="64" alt="Tuinkeur gecertificeerd" loading="lazy">
           </div>
         </div>
       </div>
@@ -597,11 +601,11 @@ form textarea{min-height:130px;resize:vertical}
               <div class="veld"><label for="email">E-mailadres (optioneel)</label><input type="email" id="email" name="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
               <div class="veld"><label for="woonplaats">Postcode of woonplaats</label><input type="text" id="woonplaats" name="woonplaats" autocomplete="postal-code" placeholder="Bijv. 4054 HA Echteld"></div>
             </div>
-            <div class="veld"><label for="bericht">Uw bericht *</label><textarea id="bericht" name="bericht" required placeholder="Vertel kort over uw tuin en wensen (ontwerp, aanleg, renovatie of onderhoud)..."></textarea></div>
+            <div class="veld"><label for="bericht">Uw bericht *</label><textarea id="bericht" name="bericht" maxlength="5000" required placeholder="Vertel kort over uw tuin en wensen (ontwerp, aanleg, renovatie of onderhoud)..."></textarea></div>
             <div class="veld">
               <label for="fotos">Foto's van uw tuin (optioneel)</label>
               <input type="file" id="fotos" name="fotos" accept="image/*" multiple>
-              <span class="veld-hint">Maximaal 5 foto's (JPG, PNG of WebP, max. 10 MB per bestand).</span>
+              <span class="veld-hint">Maximaal 5 foto's (JPG, PNG of WebP, max. 3 MB per foto, 15 MB totaal).</span>
             </div>
             <button type="submit" class="btn btn-donker" id="submit-btn">Verstuur aanvraag</button>
           </form>
@@ -682,20 +686,33 @@ form textarea{min-height:130px;resize:vertical}
     return paginas.indexOf(pad) !== -1 ? pad : 'home';
   }
 
+  function scrollNaarHash(hash, gedrag){
+    if (!hash) return false;
+    var doelEl = document.getElementById(hash);
+    if (!doelEl) return false;
+    setTimeout(function(){
+      doelEl.scrollIntoView({behavior: gedrag || 'smooth', block: 'start'});
+    }, 50);
+    return true;
+  }
+
   function toonPagina(){
     var pagina = getPaginaUitPad();
     document.querySelectorAll('[data-page]').forEach(function(s){
       s.hidden = s.getAttribute('data-page') !== pagina;
     });
     document.querySelectorAll('.nav-links a').forEach(function(a){
-      var linkPad = (a.getAttribute('href') || '').replace(/^\/+|\/+$/g, '').toLowerCase() || 'home';
+      var linkPad = (a.getAttribute('href') || '').split('#')[0].replace(/^\/+|\/+$/g, '').toLowerCase() || 'home';
       a.classList.toggle('actief', linkPad === pagina);
     });
     var subTitel = titels[pagina];
     document.title = !subTitel || pagina === 'home'
       ? baseTitel + ' — ' + (titels.home || '')
       : baseTitel + ' — ' + subTitel;
-    window.scrollTo({top:0,behavior:'instant'});
+    var hash = window.location.hash ? window.location.hash.slice(1) : '';
+    if (!scrollNaarHash(hash, 'instant')){
+      window.scrollTo({top:0,behavior:'instant'});
+    }
     activeerReveal();
   }
 
@@ -706,14 +723,17 @@ form textarea{min-height:130px;resize:vertical}
     var href = link.getAttribute('href') || '';
     if (!href.startsWith('/') || href.startsWith('//')) return;
     if (link.origin && link.origin !== window.location.origin) return;
-    var doel = href.replace(/^\/+|\/+$/g, '').toLowerCase() || 'home';
+    var delen = href.split('#');
+    var doel = delen[0].replace(/^\/+|\/+$/g, '').toLowerCase() || 'home';
+    var hash = delen[1] || '';
     if (paginas.indexOf(doel) === -1) return;
     e.preventDefault();
-    var nieuweUrl = doel === 'home' ? '/' : '/' + doel;
-    if (window.location.pathname !== nieuweUrl){
+    var nieuweUrl = (doel === 'home' ? '/' : '/' + doel) + (hash ? '#' + hash : '');
+    if (window.location.pathname + window.location.hash !== nieuweUrl){
       window.history.pushState({pagina: doel}, '', nieuweUrl);
     }
     toonPagina();
+    if (hash) scrollNaarHash(hash, 'smooth');
   });
 
   window.addEventListener('popstate', toonPagina);
@@ -852,12 +872,33 @@ form textarea{min-height:130px;resize:vertical}
 
   var form = document.querySelector('#contact-form');
   if (form){
+    function markeerFout(veld, tekst, meldingEl){
+      meldingEl.classList.add('fout');
+      meldingEl.textContent = tekst;
+      if (veld){
+        veld.classList.add('veld-fout');
+        veld.setAttribute('aria-invalid', 'true');
+        veld.focus();
+      }
+    }
+
+    form.querySelectorAll('input, textarea, select').forEach(function(veld){
+      veld.addEventListener('input', function(){
+        veld.classList.remove('veld-fout');
+        veld.removeAttribute('aria-invalid');
+      });
+    });
+
     form.addEventListener('submit', async function(e){
       e.preventDefault();
       var melding = form.querySelector('.form-melding');
       var knop = document.querySelector('#submit-btn');
       melding.className = 'form-melding';
       melding.textContent = '';
+      form.querySelectorAll('.veld-fout').forEach(function(el){
+        el.classList.remove('veld-fout');
+        el.removeAttribute('aria-invalid');
+      });
 
       var naam = form.naam.value.trim();
       var telefoon = form.telefoon.value.trim();
@@ -866,24 +907,37 @@ form textarea{min-height:130px;resize:vertical}
       var bericht = form.bericht.value.trim();
       var bestanden = Array.from(form.fotos.files || []);
 
-      if (!naam || !telefoon || !bericht){
-        melding.classList.add('fout');
-        melding.textContent = 'Vul alstublieft uw naam, telefoonnummer en bericht in.';
+      if (!naam){
+        markeerFout(form.naam, 'Vul alstublieft uw naam in.', melding);
+        return;
+      }
+      if (!telefoon){
+        markeerFout(form.telefoon, 'Vul alstublieft uw telefoonnummer in.', melding);
         return;
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-        melding.classList.add('fout');
-        melding.textContent = 'Vul een geldig e-mailadres in of laat het veld leeg.';
+        markeerFout(form.email, 'Vul een geldig e-mailadres in of laat het veld leeg.', melding);
+        return;
+      }
+      if (!bericht){
+        markeerFout(form.bericht, 'Vul alstublieft uw bericht in.', melding);
+        return;
+      }
+      if (bericht.length > 5000){
+        markeerFout(form.bericht, 'Uw bericht is te lang (maximaal 5000 tekens).', melding);
         return;
       }
       if (bestanden.length > 5){
-        melding.classList.add('fout');
-        melding.textContent = 'U kunt maximaal 5 foto\'s tegelijk meesturen.';
+        markeerFout(form.fotos, 'U kunt maximaal 5 foto\'s tegelijk meesturen.', melding);
         return;
       }
-      if (bestanden.some(function(f){ return f.size > 10 * 1024 * 1024; })){
-        melding.classList.add('fout');
-        melding.textContent = 'Een of meer foto\'s zijn groter dan 10 MB.';
+      if (bestanden.some(function(f){ return f.size > 3 * 1024 * 1024; })){
+        markeerFout(form.fotos, 'Een of meer foto\'s zijn groter dan 3 MB per bestand.', melding);
+        return;
+      }
+      var totaalBytes = bestanden.reduce(function(som, f){ return som + f.size; }, 0);
+      if (totaalBytes > 15 * 1024 * 1024){
+        markeerFout(form.fotos, 'De geselecteerde foto\'s zijn samen groter dan 15 MB.', melding);
         return;
       }
 

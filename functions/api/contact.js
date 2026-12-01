@@ -1,5 +1,7 @@
 const MAX_FILES = 5;
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const MAX_FILE_BYTES = 3 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
+const MAX_BERICHT_LENGTH = 5000;
 const ALLOWED_MIME = new Set([
   'image/jpeg',
   'image/png',
@@ -66,6 +68,13 @@ export async function onRequestPost(context) {
       }, 400);
     }
 
+    if (bericht.length > MAX_BERICHT_LENGTH) {
+      return jsonResponse({
+        ok: false,
+        melding: `Uw bericht is te lang (maximaal ${MAX_BERICHT_LENGTH} tekens).`,
+      }, 400);
+    }
+
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return jsonResponse({
         ok: false,
@@ -84,12 +93,20 @@ export async function onRequestPost(context) {
       }, 400);
     }
 
+    let totaalBytes = 0;
     const attachments = [];
     for (const file of rawFotos) {
       if (file.size > MAX_FILE_BYTES) {
         return jsonResponse({
           ok: false,
-          melding: `Het bestand "${file.name}" is groter dan 10 MB.`,
+          melding: `Het bestand "${file.name}" is groter dan 3 MB.`,
+        }, 400);
+      }
+      totaalBytes += file.size;
+      if (totaalBytes > MAX_TOTAL_BYTES) {
+        return jsonResponse({
+          ok: false,
+          melding: 'De geselecteerde foto\'s zijn samen groter dan 15 MB.',
         }, 400);
       }
       if (file.type && !ALLOWED_MIME.has(file.type.toLowerCase())) {
@@ -106,9 +123,10 @@ export async function onRequestPost(context) {
     }
 
     if (!env.RESEND_API_KEY) {
+      console.error('RESEND_API_KEY ontbreekt');
       return jsonResponse({
         ok: false,
-        melding: 'E-mailverzending is nog niet geconfigureerd op de server (RESEND_API_KEY ontbreekt). Bel ons gerust op +31 6 46057599.',
+        melding: 'Er is een technische fout opgetreden bij het verzenden. Bel ons gerust op +31 6 46057599.',
       }, 500);
     }
 
@@ -163,6 +181,8 @@ export async function onRequestPost(context) {
     });
 
     if (!resendRes.ok) {
+      const foutTekst = await resendRes.text().catch(() => '');
+      console.error('Resend-fout:', resendRes.status, foutTekst);
       return jsonResponse({
         ok: false,
         melding: 'Het versturen van de e-mail is mislukt. Probeer het later opnieuw of bel +31 6 46057599.',
@@ -174,6 +194,7 @@ export async function onRequestPost(context) {
       melding: 'Bedankt voor uw aanvraag! We nemen zo spoedig mogelijk contact met u op.',
     });
   } catch (err) {
+    console.error('Onverwachte fout in /api/contact:', err);
     return jsonResponse({
       ok: false,
       melding: 'Er is een fout opgetreden bij het verwerken van uw aanvraag. Bel ons gerust op +31 6 46057599.',
