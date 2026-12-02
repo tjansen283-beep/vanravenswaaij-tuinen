@@ -41,7 +41,7 @@
     "addressRegion": "Gelderland",
     "addressCountry": "NL"
   },
-  "geo": {"@type": "GeoCoordinates", "latitude": 51.913189344884586, "longitude": 5.506528360526683},
+  "geo": {"@type": "GeoCoordinates", "latitude": 51.913250700027824, "longitude": 5.506612799999971},
   "areaServed": ["Echteld","Betuwe","Tiel","Opheusden","Kesteren","Oosterbeek","Son","Beneden-Leeuwen","Malden","Bunnik","Noordwijk"],
   "sameAs": ["https://www.facebook.com/vanravenswaaijtuinen/","https://www.instagram.com/vanravenswaaijtuinen/"]
 }
@@ -299,7 +299,7 @@ form textarea{min-height:130px;resize:vertical}
         <article class="dienst-card reveal">
           <div class="dienst-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></div>
           <h3>Tuinaanleg</h3>
-          <p>Van straatwerk, opritten en vlonders tot vijvers, schuttingen, hekwerken en beplanting — vakkundig aangelegd.</p>
+          <p>Van straatwerk, opritten en vlonders tot vijvers, schuttingen, hagen en beplanting — vakkundig aangelegd.</p>
           <a href="/diensten#aanleg" class="link-pijl">Meer over aanleg →</a>
         </article>
         <article class="dienst-card reveal">
@@ -588,7 +588,7 @@ form textarea{min-height:130px;resize:vertical}
             </li>
           </ul>
           <div style="margin-top:2rem;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);">
-            <iframe width="425" height="350" src="https://www.openstreetmap.org/export/embed?bbox=5.505413711071014%2C51.912722032027574%2C5.507814288139343%2C51.91377927733687&amp;layer=mapnik&amp;marker=51.913250700027824%2C5.506612799999971" style="border: 1px solid black"></iframe>
+            <iframe title="Locatie Van Ravenswaaij Tuinen — Stationsweg 27, Echteld" src="https://www.openstreetmap.org/export/embed.html?bbox=5.505413711071014%2C51.912722032027574%2C5.507814288139343%2C51.91377927733687&amp;layer=mapnik&amp;marker=51.913250700027824%2C5.506612799999971" style="width:100%;height:280px;border:0;display:block;" loading="lazy"></iframe>
           </div>
         </div>
         <div class="reveal">
@@ -1068,3 +1068,8 @@ form textarea{min-height:130px;resize:vertical}
 </script>
 </body>
 </html>
+```[cite: 11]
+
+Hersteld in deze versie:
+* De kaart-`<iframe>` op de contactpagina gebruikt jouw exacte `bbox` en `marker` (`51.913250700027824, 5.506612799999971`) met `width:100%;height:280px;border:0;display:block;`, en zowel de kaartcontainer als de linkerkolom sluiten weer netjes met `</div>` zodat het formulier ernaast staat[cite: 11].
+* De `GeoCoordinates` in de JSON-LD (`latitude` en `longitude`) zijn gelijkgetrokken met deze marker-coördinaten[cite: 11].
