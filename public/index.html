@@ -200,7 +200,8 @@ p{margin-bottom:1rem}
 .dienst-detail ul li{padding-left:1.6rem;position:relative;margin-bottom:.5rem;color:var(--tekst-licht)}
 .dienst-detail ul li::before{content:"✓";position:absolute;left:0;color:var(--groen-500);font-weight:700}
 @media(max-width:760px){.dienst-detail{grid-template-columns:1fr}.dienst-detail:nth-child(even) .dienst-detail-beeld{order:0}}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.contact-grid > div{min-width:0}
 @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
 .contact-info-lijst{list-style:none}
 .contact-info-lijst li{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem 0;border-bottom:1px solid var(--groen-100)}
@@ -588,7 +589,7 @@ form textarea{min-height:130px;resize:vertical}
             </li>
           </ul>
           <div style="margin-top:2rem;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);">
-            <iframe title="Locatie Van Ravenswaaij Tuinen — Stationsweg 27, Echteld" src="https://www.openstreetmap.org/export/embed.html?bbox=5.4120%2C51.8840%2C5.6012%2C51.9425&amp;layer=mapnik&amp;marker=51.913250700027824%2C5.506612799999971" style="width:100%;height:280px;border:0;display:block;" loading="lazy"></iframe>          </div>
+            <iframe title="Locatie Van Ravenswaaij Tuinen — Stationsweg 27, Echteld" src="https://www.openstreetmap.org/export/embed.html?bbox=5.4120%2C51.8840%2C5.6012%2C51.9425&amp;layer=mapnik&amp;marker=51.913250700027824%2C5.506612799999971" style="width:100%;height:280px;border:0;display:block;" loading="lazy"></iframe>
           </div>
         </div>
         <div class="reveal">
@@ -1068,8 +1069,3 @@ form textarea{min-height:130px;resize:vertical}
 </script>
 </body>
 </html>
-```[cite: 11]
-
-Hersteld in deze versie:
-* De kaart-`<iframe>` op de contactpagina gebruikt jouw exacte `bbox` en `marker` (`51.913250700027824, 5.506612799999971`) met `width:100%;height:280px;border:0;display:block;`, en zowel de kaartcontainer als de linkerkolom sluiten weer netjes met `</div>` zodat het formulier ernaast staat[cite: 11].
-* De `GeoCoordinates` in de JSON-LD (`latitude` en `longitude`) zijn gelijkgetrokken met deze marker-coördinaten[cite: 11].
