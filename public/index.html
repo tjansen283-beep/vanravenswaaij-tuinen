@@ -594,7 +594,7 @@ form textarea{min-height:130px;resize:vertical}
         </div>
         <div class="reveal">
           <h2>Offerte aanvragen</h2>
-          <p>Laat uw gegevens achter en stuur eventueel direct foto's van uw huidige tuin mee.</p>
+          <p>Laat uw gegevens achter en stuur eventueel direct foto's van uw huidige tuin mee. Vul ten minste een telefoonnummer of e-mailadres in.</p>
           <form id="contact-form" action="/api/contact" method="POST" enctype="multipart/form-data" novalidate>
             <div class="form-melding" role="status" aria-live="polite"></div>
             <div class="hp-veld" aria-hidden="true">
@@ -603,7 +603,7 @@ form textarea{min-height:130px;resize:vertical}
             </div>
             <div class="form-rij">
               <div class="veld"><label for="naam">Naam *</label><input type="text" id="naam" name="naam" required autocomplete="name"></div>
-              <div class="veld"><label for="telefoon">Telefoon *</label><input type="tel" id="telefoon" name="telefoon" required autocomplete="tel"></div>
+              <div class="veld"><label for="telefoon">Telefoon (optioneel)</label><input type="tel" id="telefoon" name="telefoon" autocomplete="tel" placeholder="Bijv. 06 12345678"></div>
             </div>
             <div class="form-rij">
               <div class="veld"><label for="email">E-mailadres (optioneel)</label><input type="email" id="email" name="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
@@ -998,8 +998,8 @@ form textarea{min-height:130px;resize:vertical}
         markeerFout(form.naam, 'Vul alstublieft uw naam in.', melding);
         return;
       }
-      if (!telefoon){
-        markeerFout(form.telefoon, 'Vul alstublieft uw telefoonnummer in.', melding);
+      if (!telefoon && !email){
+        markeerFout(form.telefoon, 'Vul alstublieft een telefoonnummer of e-mailadres in zodat we contact met u kunnen opnemen.', melding);
         return;
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){

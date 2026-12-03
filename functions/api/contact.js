@@ -61,10 +61,17 @@ export async function onRequestPost(context) {
     const woonplaats = String(formData.get('woonplaats') || '').trim();
     const bericht = String(formData.get('bericht') || '').trim();
 
-    if (!naam || !telefoon || !bericht) {
+    if (!naam || !bericht) {
       return jsonResponse({
         ok: false,
-        melding: 'Vul alstublieft uw naam, telefoonnummer en bericht in.',
+        melding: 'Vul alstublieft uw naam en bericht in.',
+      }, 400);
+    }
+
+    if (!telefoon && !email) {
+      return jsonResponse({
+        ok: false,
+        melding: 'Vul alstublieft een telefoonnummer of e-mailadres in zodat we contact met u kunnen opnemen.',
       }, 400);
     }
 
@@ -137,7 +144,7 @@ export async function onRequestPost(context) {
       'Nieuwe offerte- / contactaanvraag via de website:',
       '',
       `Naam: ${naam}`,
-      `Telefoon: ${telefoon}`,
+      `Telefoon: ${telefoon || 'Niet opgegeven'}`,
       `E-mail: ${email || 'Niet opgegeven'}`,
       `Postcode / woonplaats: ${woonplaats || 'Niet opgegeven'}`,
       `Bijgevoegde foto's: ${attachments.length}`,
@@ -146,10 +153,14 @@ export async function onRequestPost(context) {
       bericht,
     ].join('\n');
 
+    const telefoonHtml = telefoon
+      ? `<a href="tel:${escapeHtml(telefoon)}">${escapeHtml(telefoon)}</a>`
+      : 'Niet opgegeven';
+
     const htmlInhoud = `
       <h2>Nieuwe aanvraag via Van Ravenswaaij Tuinen</h2>
       <p><strong>Naam:</strong> ${escapeHtml(naam)}</p>
-      <p><strong>Telefoon:</strong> <a href="tel:${escapeHtml(telefoon)}">${escapeHtml(telefoon)}</a></p>
+      <p><strong>Telefoon:</strong> ${telefoonHtml}</p>
       <p><strong>E-mail:</strong> ${email ? `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : 'Niet opgegeven'}</p>
       <p><strong>Postcode / woonplaats:</strong> ${escapeHtml(woonplaats || 'Niet opgegeven')}</p>
       <p><strong>Bijgevoegde foto's:</strong> ${attachments.length}</p>
