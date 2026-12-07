@@ -4,11 +4,22 @@ const MAX_TOTAL_BYTES = 15 * 1024 * 1024;
 const MAX_BERICHT_LENGTH = 5000;
 const ALLOWED_MIME = new Set([
   'image/jpeg',
+  'image/jpg',
+  'image/pjpeg',
   'image/png',
   'image/webp',
   'image/gif',
   'image/heic',
   'image/heif',
+]);
+const ALLOWED_EXT = new Set([
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.webp',
+  '.gif',
+  '.heic',
+  '.heif',
 ]);
 
 function jsonResponse(payload, status = 200) {
@@ -28,6 +39,20 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function sanitizeFilename(name) {
+  const base = String(name || 'tuinfoto.jpg')
+    .replace(/\\/g, '/')
+    .split('/')
+    .pop() || 'tuinfoto.jpg';
+  const cleaned = base.replace(/[\r\n"]/g, '').replace(/[^a-zA-Z0-9._-]/g, '_');
+  return cleaned.slice(0, 120) || 'tuinfoto.jpg';
+}
+
+function getExtension(filename) {
+  const idx = filename.lastIndexOf('.');
+  return idx >= 0 ? filename.slice(idx).toLowerCase() : '';
 }
 
 function arrayBufferToBase64(buffer) {
@@ -103,12 +128,17 @@ export async function onRequestPost(context) {
     let totaalBytes = 0;
     const attachments = [];
     for (const file of rawFotos) {
+      const safeName = sanitizeFilename(file.name);
+      const ext = getExtension(safeName);
+      const mime = String(file.type || '').toLowerCase();
+
       if (file.size > MAX_FILE_BYTES) {
         return jsonResponse({
           ok: false,
-          melding: `Het bestand "${file.name}" is groter dan 3 MB.`,
+          melding: `Het bestand "${safeName}" is groter dan 3 MB.`,
         }, 400);
       }
+
       totaalBytes += file.size;
       if (totaalBytes > MAX_TOTAL_BYTES) {
         return jsonResponse({
@@ -116,28 +146,34 @@ export async function onRequestPost(context) {
           melding: 'De geselecteerde foto\'s zijn samen groter dan 15 MB.',
         }, 400);
       }
-      if (file.type && !ALLOWED_MIME.has(file.type.toLowerCase())) {
+
+      const mimeOk = mime ? ALLOWED_MIME.has(mime) : ALLOWED_EXT.has(ext);
+      const extOk = !ext || ALLOWED_EXT.has(ext);
+      if (!mimeOk || !extOk) {
         return jsonResponse({
           ok: false,
-          melding: `Het bestand "${file.name}" heeft geen ondersteund afbeeldingsformaat.`,
+          melding: `Het bestand "${safeName}" heeft geen ondersteund afbeeldingsformaat.`,
         }, 400);
       }
+
       const buffer = await file.arrayBuffer();
       attachments.push({
-        filename: file.name || 'tuinfoto.jpg',
+        filename: safeName,
         content: arrayBufferToBase64(buffer),
       });
     }
 
-    if (!env.RESEND_API_KEY) {
-      console.error('RESEND_API_KEY ontbreekt');
+    if (!env.RESEND_API_KEY || !env.MAIL_TO) {
+      console.error('Ontbrekende mailconfiguratie:', {
+        hasApiKey: Boolean(env.RESEND_API_KEY),
+        hasMailTo: Boolean(env.MAIL_TO),
+      });
       return jsonResponse({
         ok: false,
         melding: 'Er is een technische fout opgetreden bij het verzenden. Bel ons gerust op +31 6 46057599.',
       }, 500);
     }
 
-    const toAddress = env.MAIL_TO || 't.jansen283@proton.me';
     const fromAddress = env.MAIL_FROM || 'Van Ravenswaaij Tuinen <onboarding@resend.dev>';
 
     const tekstInhoud = [
@@ -169,7 +205,7 @@ export async function onRequestPost(context) {
 
     const mailPayload = {
       from: fromAddress,
-      to: [toAddress],
+      to: [env.MAIL_TO],
       subject: `Nieuwe tuinaanvraag van ${naam}${woonplaats ? ` (${woonplaats})` : ''}`,
       text: tekstInhoud,
       html: htmlInhoud,
